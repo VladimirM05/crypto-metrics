@@ -32,12 +32,17 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
+builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
+    .AllowAnyOrigin().AllowAnyHeader().AllowAnyMethod().WithExposedHeaders("X-Data-Source")));
+
 var app = builder.Build();
 
 app.UseSwagger();
 app.UseSwaggerUI();
 
 app.MapGet("/", () => Results.Redirect("/swagger"));
+
+app.UseCors();
 
 app.UseAuthorization();
 
